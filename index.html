@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC4 Manager - Sistema de Gerenciamento</title>
+
+    <!-- PWA Meta Tags -->
+    <meta
+      name="description"
+      content="Sistema de Gerenciamento de Serviços Extras Remunerados - AC4 Manager"
+    />
+    <meta
+      name="keywords"
+      content="AC4, policia, gerenciamento, senhas, sorteio, calendario"
+    />
+    <meta name="author" content="Cb Antonio Rafael" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#1e40af" />
+    <meta name="msapplication-TileColor" content="#1e40af" />
+    <meta name="msapplication-navbutton-color" content="#1e40af" />
+
+    <!-- Apple PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="AC4 Manager" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+
+    <!-- Icons (SVG inline para compatibilidade) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjE2IiBmaWxsPSIjMWU0MGFmIi8+ICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMiIgZmlsbD0iI2ZmZmZmZiIvPiAgPHBhdGggZD0iTTE2IDYgTDEyIDcgTDEyIDE4IEMxMiAyMiAxNiAyOCAxNiAyOCBTMjAgMjIgMjAgMTggTDIwIDcgTDE2IDYgWiIgZmlsbD0iIzFlNDBhZiIvPiAgPHRleHQgeD0iMTYiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD48L3N2Zz4="
+    />
+
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSI5MCIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjkiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik05MCAyOCBMNjcgMzUgTDY3IDc0IEM2NyA5NSA5MCAxMzEgOTAgMTMxIFMxMTMgOTUgMTEzIDc0IEwxMTMgMzUgTDkwIDI4IFoiIGZpbGw9IiMxZTQwYWYiIHN0cm9rZT0iIzBmMTcyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+ICA8cGF0aCBkPSJNOTAgNDggTDk5IDY1IEwxMTYgNjUgTDEwMyA3NyBMMTA2IDk0IEw5MCA4NCBMNTRBOTQGSTE3IDc3IEw2NCA2NSBMODEgNjUgWiIgZmlsbD0iI2ZmZmZmZiIvPiAgPHRleHQgeD0iOTAiIHk9IjExNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlNDBhZiI+QUM0PC90ZXh0Pjwvc3ZnPg=="
+    />
+
+    <!-- Microsoft Tiles -->
+    <meta
+      name="msapplication-TileImage"
+      content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE0NCIgdmlld0JveD0iMCAwIDE0NCAxNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjcyIiByPSI3MiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iNzIiIGN5PSI3MiIgcj0iNTUiIGZpbGw9IiNmZmZmZmYiLz4gIDx0ZXh0IHg9IjcyIiB5PSI4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlNDBhZiI+QUM0PC90ZXh0Pjwvc3ZnPg=="
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Service Worker Registration -->
+    <script>
+      // Registrar Service Worker
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then(function (registration) {
+              console.log(
+                "✅ AC4 Manager SW: Registered successfully!",
+                registration.scope
+              );
+
+              // Verificar atualizações
+              registration.addEventListener("updatefound", () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener("statechange", () => {
+                  if (
+                    newWorker.state === "installed" &&
+                    navigator.serviceWorker.controller
+                  ) {
+                    // Nova versão disponível
+                    if (
+                      confirm(
+                        "Nova versão do AC4 Manager disponível! Deseja atualizar?"
+                      )
+                    ) {
+                      newWorker.postMessage({ type: "SKIP_WAITING" });
+                      window.location.reload();
+                    }
+                  }
+                });
+              });
+            })
+            .catch(function (error) {
+              console.log("❌ AC4 Manager SW: Registration failed!", error);
+            });
+        });
+      }
+
+      // Install Prompt para PWA
+      let deferredPrompt;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        console.log("💡 AC4 Manager: Install prompt triggered");
+        e.preventDefault();
+        deferredPrompt = e;
+
+        // Mostrar botão de instalação após 3 segundos
+        setTimeout(() => {
+          const btn = document.createElement("button");
+          btn.id = "pwa-install-btn";
+          btn.innerHTML = '<i class="fas fa-download"></i> Instalar App';
+          btn.className = "pwa-install-button";
+          btn.onclick = installPWA;
+          document.body.appendChild(btn);
+        }, 3000);
+      });
+
+      async function installPWA() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log(`AC4 Manager Install: ${outcome}`);
+          deferredPrompt = null;
+
+          // Remover botão após instalação
+          const btn = document.getElementById("pwa-install-btn");
+          if (btn) btn.remove();
+        }
+      }
+
+      window.addEventListener("appinstalled", (evt) => {
+        console.log("🎉 AC4 Manager: App installed successfully!");
+        // Remover botão se ainda estiver presente
+        const btn = document.getElementById("pwa-install-btn");
+        if (btn) btn.remove();
+      });
+    </script>
+
+    <style>
+      /* PWA Install Button Styles */
+      .pwa-install-button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        z-index: 10000;
+        transition: all 0.3s ease;
+        animation: pulse 2s infinite;
+      }
+
+      .pwa-install-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Offline Indicator */
+      .offline-indicator {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: #dc2626;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        z-index: 10000;
+        display: none;
+        animation: slideIn 0.3s ease;
+      }
+
+      .offline-indicator.show {
+        display: block;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      /* Loading Spinner para PWA */
+      .pwa-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10001;
+      }
+
+      .pwa-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #1e40af;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PWA Loading Screen -->
+    <div id="pwa-loading" class="pwa-loading">
+      <div class="pwa-spinner"></div>
+    </div>
+
+    <!-- Offline Indicator -->
+    <div id="offline-indicator" class="offline-indicator">
+      <i class="fas fa-wifi-slash"></i> Modo Offline
+    </div>
+
+    <div class="container">
+      <header>
+        <div class="logo-container">
+          <div class="logo">
+            <i class="fas fa-shield-alt police-icon"></i>
+          </div>
+          <div class="header-text">
+            <h1>AC4 Manager</h1>
+            <p>Sistema de Gerenciamento de Serviços Extras Remunerados</p>
+          </div>
+        </div>
+      </header>
+
+      <nav class="nav-tabs">
+        <button class="tab-button active" data-tab="policiais">
+          <i class="fas fa-users"></i> Gerenciar Policiais
+        </button>
+        <button class="tab-button" data-tab="sorteio">
+          <i class="fas fa-random"></i> Sorteio de Senhas
+        </button>
+        <button class="tab-button" data-tab="calendario">
+          <i class="fas fa-calendar-alt"></i> Calendário AC4
+        </button>
+        <button class="tab-button" data-tab="calculadora">
+          <i class="fas fa-calculator"></i> Calculadora AC4
+        </button>
+      </nav>
+
+      <!-- Aba Gerenciar Policiais -->
+      <div id="policiais" class="tab-content active">
+        <div class="section">
+          <h2>Gerenciar Policiais</h2>
+
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="showAddPoliceModal()">
+              <i class="fas fa-plus"></i> Adicionar Policial
+            </button>
+            <label for="excel-import" class="btn btn-secondary">
+              <i class="fas fa-file-excel"></i> Importar Excel
+            </label>
+            <input
+              type="file"
+              id="excel-import"
+              accept=".xlsx,.xls"
+              style="display: none"
+            />
+            <button class="btn btn-success" onclick="exportToPDF('policiais')">
+              <i class="fas fa-file-pdf"></i> Exportar PDF
+            </button>
+            <button class="btn btn-info" onclick="exportToExcel('policiais')">
+              <i class="fas fa-file-excel"></i> Exportar Excel
+            </button>
+            <button class="btn btn-warning" onclick="exportToWord('policiais')">
+              <i class="fas fa-file-word"></i> Exportar Word
+            </button>
+            <div class="separator"></div>
+            <button class="btn btn-danger" onclick="limparTodosPoliciais()">
+              <i class="fas fa-trash-alt"></i> Limpar Tudo
+            </button>
+          </div>
+
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="search-police"
+              placeholder="Buscar policial por nome ou matrícula..."
+            />
+          </div>
+
+          <div class="table-container">
+            <table id="policiais-table">
+              <thead>
+                <tr>
+                  <th>Matrícula</th>
+                  <th>Nome</th>
+                  <th>Posto/Graduação</th>
+                  <th>Telefone</th>
+                  <th>Email</th>
+                  <th>Senha AC4</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aba Sorteio -->
+      <div id="sorteio" class="tab-content">
+        <div class="section">
+          <h2>Sorteio de Senhas AC4</h2>
+
+          <div class="sorteio-controls">
+            <div class="input-group">
+              <label>Quantidade de Senhas:</label>
+              <input
+                type="number"
+                id="qty-senhas"
+                min="1"
+                max="100"
+                value="10"
+              />
+            </div>
+            <button class="btn btn-primary" onclick="realizarSorteio()">
+              <i class="fas fa-dice"></i> Realizar Sorteio
+            </button>
+            <button class="btn btn-success" onclick="confirmarSorteio()">
+              <i class="fas fa-check"></i> Confirmar e Atribuir Senhas
+            </button>
+          </div>
+
+          <div id="sorteio-result" class="sorteio-result"></div>
+        </div>
+      </div>
+
+      <!-- Aba Calendário -->
+      <div id="calendario" class="tab-content">
+        <div class="section">
+          <h2>Calendário AC4</h2>
+
+          <div class="calendar-controls">
+            <button onclick="changeMonth(-1)">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <h3 id="current-month"></h3>
+            <button onclick="changeMonth(1)">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="calendar-container">
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+
+          <div class="calendar-legend">
+            <div class="legend-item">
+              <div class="legend-color available"></div>
+              <span>Disponível para marcação</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color scheduled"></div>
+              <span>AC4 agendado</span>
+            </div>
+          </div>
+
+          <div class="actions-bar">
+            <button class="btn btn-success" onclick="exportToPDF('calendario')">
+              <i class="fas fa-file-pdf"></i> Exportar PDF
+            </button>
+            <button class="btn btn-info" onclick="exportToExcel('calendario')">
+              <i class="fas fa-file-excel"></i> Exportar Excel
+            </button>
+            <button
+              class="btn btn-warning"
+              onclick="exportToWord('calendario')"
+            >
+              <i class="fas fa-file-word"></i> Exportar Word
+            </button>
+            <div class="separator"></div>
+            <button class="btn btn-danger" onclick="limparMes()">
+              <i class="fas fa-trash-alt"></i> Limpar Mês
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aba Calculadora -->
+      <div id="calculadora" class="tab-content">
+        <div class="section">
+          <h2>Calculadora AC4</h2>
+          <div class="calculator-container">
+            <div class="calculator-info">
+              <i class="fas fa-calculator calculator-icon"></i>
+              <h3>Calculadora Oficial AC4</h3>
+              <p>
+                Acesse a calculadora oficial para realizar cálculos detalhados
+                de valores de AC4, incluindo descontos, benefícios e impostos.
+              </p>
+            </div>
+            <a
+              href="https://vida-extra.vercel.app/"
+              target="_blank"
+              class="btn btn-calculator"
+            >
+              <i class="fas fa-external-link-alt"></i> Acessar Calculadora AC4
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Adicionar Policial -->
+    <div id="add-police-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Adicionar Policial</h3>
+          <span class="close" onclick="closeModal('add-police-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="modal-body">
+          <form id="add-police-form">
+            <div class="form-group">
+              <label>Matrícula:</label>
+              <input type="text" id="matricula" required />
+            </div>
+            <div class="form-group">
+              <label>Nome Completo:</label>
+              <input type="text" id="nome" required />
+            </div>
+            <div class="form-group">
+              <label>Posto/Graduação:</label>
+              <select id="posto" required>
+                <option value="">Selecione...</option>
+                <option value="Soldado">Soldado</option>
+                <option value="Cabo">Cabo</option>
+                <option value="3º Sargento">3º Sargento</option>
+                <option value="2º Sargento">2º Sargento</option>
+                <option value="1º Sargento">1º Sargento</option>
+                <option value="Subtenente">Subtenente</option>
+                <option value="Aspirante">Aspirante</option>
+                <option value="2º Tenente">2º Tenente</option>
+                <option value="1º Tenente">1º Tenente</option>
+                <option value="Capitão">Capitão</option>
+                <option value="Major">Major</option>
+                <option value="Tenente Coronel">Tenente Coronel</option>
+                <option value="Coronel">Coronel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Telefone:</label>
+              <input type="tel" id="telefone" />
+            </div>
+            <div class="form-group">
+              <label>Email:</label>
+              <input type="email" id="email" />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('add-police-modal')"
+          >
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="addPolicial()">
+            Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Agendar AC4 -->
+    <div id="schedule-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Agendar AC4</h3>
+          <span class="close" onclick="closeModal('schedule-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Data:</label>
+            <input type="date" id="schedule-date" readonly />
+          </div>
+          <div class="form-group">
+            <label>Policial:</label>
+            <select id="schedule-police">
+              <option value="">Selecione um policial...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Horário:</label>
+            <input type="time" id="schedule-time" />
+          </div>
+          <div class="form-group">
+            <label>Local:</label>
+            <input
+              type="text"
+              id="schedule-location"
+              placeholder="Local do serviço"
+            />
+          </div>
+          <div class="form-group">
+            <label>Observações:</label>
+            <textarea
+              id="schedule-notes"
+              placeholder="Observações adicionais"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <button
+              type="button"
+              class="btn btn-danger btn-small"
+              onclick="limparDia()"
+            >
+              <i class="fas fa-trash"></i> Limpar Este Dia
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('schedule-modal')"
+          >
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="scheduleAC4()">
+            Agendar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Editar Senha AC4 -->
+    <div id="edit-senha-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Definir Senha AC4 - Sorteio Manual</h3>
+          <span class="close" onclick="closeModal('edit-senha-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="modal-body">
+          <div class="police-info-display">
+            <div class="info-row">
+              <strong>Policial:</strong> <span id="senha-policial-nome"></span>
+            </div>
+            <div class="info-row">
+              <strong>Matrícula:</strong>
+              <span id="senha-policial-matricula"></span>
+            </div>
+            <div class="info-row">
+              <strong>Posto:</strong> <span id="senha-policial-posto"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Senha AC4:</label>
+            <input
+              type="number"
+              id="senha-ac4-input"
+              min="1"
+              max="999"
+              placeholder="Digite a senha (1-999)"
+            />
+            <small class="form-help"
+              >Digite um número de 1 a 999 para a senha AC4</small
+            >
+          </div>
+
+          <div class="warning-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span
+              >Esta operação irá sobrescrever a senha atual (se houver) deste
+              policial.</span
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('edit-senha-modal')"
+          >
+            Cancelar
+          </button>
+          <button class="btn btn-primary" onclick="salvarSenhaManual()">
+            Definir Senha
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <div class="developer-badge">
+            <i class="fas fa-code"></i>
+            <span>Desenvolvido por</span>
+            <strong>Cb Antonio Rafael</strong>
+          </div>
+          <div class="footer-year">&copy; 2025 - AC4 Manager</div>
+        </div>
+        <div class="footer-logo">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+      </div>
+    </footer>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <!-- Main App Script -->
+    <script src="app.js"></script>
+
+    <!-- Network Status Monitor & PWA Features -->
+    <script>
+      // Monitor de status de rede
+      function updateOnlineStatus() {
+        const indicator = document.getElementById("offline-indicator");
+
+        if (navigator.onLine) {
+          indicator.classList.remove("show");
+          console.log("🌐 AC4 Manager: Online");
+        } else {
+          indicator.classList.add("show");
+          console.log("📱 AC4 Manager: Offline mode");
+        }
+      }
+
+      // Event listeners para mudanças de status
+      window.addEventListener("online", updateOnlineStatus);
+      window.addEventListener("offline", updateOnlineStatus);
+
+      // Verificar status inicial
+      document.addEventListener("DOMContentLoaded", () => {
+        updateOnlineStatus();
+
+        // Mostrar loading inicial
+        const loading = document.getElementById("pwa-loading");
+        if (loading) {
+          loading.style.display = "flex";
+          setTimeout(() => {
+            loading.style.display = "none";
+          }, 1500);
+        }
+      });
+
+      // Auto-save dos dados quando offline
+      if (!navigator.onLine) {
+        setInterval(() => {
+          if (typeof state !== "undefined") {
+            localStorage.setItem(
+              "ac4-manager-backup",
+              JSON.stringify({
+                policiais: state.policiais || [],
+                agendamentos: state.agendamentos || {},
+                sorteio: state.ultimoSorteio || null,
+                timestamp: Date.now(),
+                version: "1.0.0",
+              })
+            );
+          }
+        }, 30000); // Backup a cada 30 segundos quando offline
+      }
+
+      // Recuperar dados do backup se necessário
+      window.addEventListener("load", () => {
+        const backup = localStorage.getItem("ac4-manager-backup");
+        if (backup && typeof state !== "undefined") {
+          try {
+            const data = JSON.parse(backup);
+            if (
+              data.policiais &&
+              data.policiais.length > 0 &&
+              (!state.policiais || state.policiais.length === 0)
+            ) {
+              console.log("🔄 AC4 Manager: Restoring from backup...");
+              if (typeof state.policiais !== "undefined") {
+                state.policiais = data.policiais;
+              }
+              if (typeof state.agendamentos !== "undefined") {
+                state.agendamentos = data.agendamentos || {};
+              }
+              if (typeof state.ultimoSorteio !== "undefined") {
+                state.ultimoSorteio = data.sorteio;
+              }
+
+              // Recarregar interface se as funções existirem
+              if (typeof carregarPoliciais === "function") {
+                carregarPoliciais();
+              }
+              if (typeof renderCalendar === "function") {
+                renderCalendar();
+              }
+
+              console.log("✅ AC4 Manager: Backup restored successfully");
+            }
+          } catch (e) {
+            console.error("❌ AC4 Manager: Backup restore failed:", e);
+          }
+        }
+      });
+
+      // Service Worker Messages
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", (event) => {
+          if (event.data && event.data.type === "CACHE_UPDATED") {
+            console.log("🔄 AC4 Manager: Cache updated");
+          }
+        });
+      }
+
+      // Detectar quando o app é instalado
+      window.addEventListener("beforeinstallprompt", (e) => {
+        console.log("💡 AC4 Manager: Ready to install");
+      });
+
+      // Performance monitoring básico
+      window.addEventListener("load", () => {
+        if ("performance" in window) {
+          const loadTime = performance.now();
+          console.log(`⚡ AC4 Manager: Loaded in ${Math.round(loadTime)}ms`);
+
+          // Reportar se demorou muito (>3s)
+          if (loadTime > 3000) {
+            console.warn("⚠️ AC4 Manager: Slow loading detected");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

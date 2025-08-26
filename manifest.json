@@ -1,0 +1,122 @@
+{
+  "name": "AC4 Manager - Sistema de Gerenciamento",
+  "short_name": "AC4 Manager",
+  "description": "Sistema de Gerenciamento de Serviços Extras Remunerados",
+  "version": "1.0.0",
+  "author": "Cb Antonio Rafael",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1e40af",
+  "background_color": "#ffffff",
+  "scope": "./",
+  "lang": "pt-BR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzYiIHI9IjM2IiBmaWxsPSIjMWU0MGFmIi8+ICA8Y2lyY2xlIGN4PSIzNiIgY3k9IjM2IiByPSIyOCIgZmlsbD0iI2ZmZmZmZiIvPiAgPHBhdGggZD0iTTM2IDEyIEwyNiAxNSBMMjYgMzEgQzI2IDM5IDM2IDUzIDM2IDUzIFM0NiAzOSA0NiAzMSBMNDYgMTUgTDM2IDEyIFoiIGZpbGw9IiMxZTQwYWYiIHN0cm9rZT0iIzBmMTcyNyIgc3Ryb2tlLXdpZHRoPSIxIi8+ICA8cGF0aCBkPSJNMzYgMjAgTDQwIDI2IEw0NiAyNiBMNDEgMzAgTDQzIDM2IEwzNiAzMiBMMjkgMzYgTDMxIDMwIEwyNiAyNiBMMzIgMjYgWiIgZmlsbD0iI2ZmZmZmZiIvPiAgPHRleHQgeD0iMzYiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD48L3N2Zz4=",
+      "sizes": "72x72",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDgiIHI9IjQ4IiBmaWxsPSIjMWU0MGFmIi8+ICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSIzNyIgZmlsbD0iI2ZmZmZmZiIvPiAgPHBhdGggZD0iTTQ4IDE1IEwzNSAxOSBMMzUgNDEgQzM1IDUyIDQ4IDcwIDQ4IDcwIFM2MSA1MiA2MSA0MSBMNjEgMTkgTDQ4IDE1IFoiIGZpbGw9IiMxZTQwYWYiIHN0cm9rZT0iIzBmMTcyNyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4gIDxwYXRoIGQ9Ik00OCAyNiBMNTMgMzUgTDYyIDM1IEw1NSA0MSBMNTggNTAgTDQ4IDQ0IEwzOCA1MCBMNDEGNDEGTEM3IDM1IEw0MyAzNSBaIiBmaWxsPSIjZmZmZmZmIi8+ICA8dGV4dCB4PSI0OCIgeT0iNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD48L3N2Zz4=",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2NCIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNDkiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik02NCAyMCBMNDcgMjUgTDQ3IDU0IEM0NyA2OCA2NCA5MyA2NCA5MyBTODEgNjggODEgNTQgTDgxIDI1IEw2NCAyMCBaIiBmaWxsPSIjMWU0MGFmIiBzdHJva2U9IiMwZjE3MjciIHN0cm9rZS13aWR0aD0iMiIvPiAgPHBhdGggZD0iTTY0IDM0IEw3MSA0NiBMODMgNDYgTDc0IDU0IEw3NyA2NiBMNjQgNTggTDUxIDY2IEw1NCA1NCBMNDUGNDYGTTU3IDQ2IFoiIGZpbGw9IiNmZmZmZmYiLz4gIDx0ZXh0IHg9IjY0IiB5PSI4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlNDBhZiI+QUM0PC90ZXh0Pjwvc3ZnPg==",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE0NCIgdmlld0JveD0iMCAwIDE0NCAxNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjcyIiByPSI3MiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iNzIiIGN5PSI3MiIgcj0iNTUiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik03MiAyMiBMNTMgMjggTDUzIDYwIEM1MyA3NiA3MiAxMDQgNzIgMTA0IFM5MSA3NiA5MSA2MCBMOTEgMjggTDcyIDIyIFoiIGZpbGw9IiMxZTQwYWYiIHN0cm9rZT0iIzBmMTcyNyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4gIDxwYXRoIGQ9Ik03MiAzOSBMODAgNTEgTDkzIDUxIEw4MyA2MCBMODI3NCA3MiA2NiBMNTggNzQgTDYxIDYwIEw1MSA1MSBMNDQGNTEGWII0ZmlsbD0iI2ZmZmZmZiIvPiAgPHRleHQgeD0iNzIiIHk9IjkzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWU0MGFmIj5BQzQ8L3RleHQ+PC9zdmc+",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUyIiBoZWlnaHQ9IjE1MiIgdmlld0JveD0iMCAwIDE1MiAxNTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI3NiIgY3k9Ijc2IiByPSI3NiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iNzYiIGN5PSI3NiIgcj0iNTgiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik03NiAyNCBMNTYgMjkgTDU2IDYzIEM1NiA4MCA3NiAxMTAgNzYgMTEwIFM5NiA4MCA5NiA2MyBMOTYgMjkgTDc2IDI0IFoiIGZpbGw9IiMxZTQwYWYiIHN0cm9rZT0iIzBmMTcyNyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4gIDxwYXRoIGQ9Ik03NiA0MiBMODQgNTUgTDk4IDU1IEw4NyA2NCBMOTA3NyA3NiA3MCA1OSA3NyBMNjMgNjQgTDUzIDU1IEw2NyA1NSBaIiBmaWxsPSIjZmZmZmZmIi8+ICA8dGV4dCB4PSI3NiIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD48L3N2Zz4=",
+      "sizes": "152x152",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI5NiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzQiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik05NiAzMCBMNzEgMzcgTDcxIDc5IEM3MSAxMDIgOTYgMTM5IDk2IDEzOSBTMTIxIDEwMiAxMjEgNzkgTDEyMSAzNyBMOTYgMzAgWiIgZmlsbD0iIzFlNDBhZiIgc3Ryb2tlPSIjMGYxNzI3IiBzdHJva2Utd2lkdGg9IjMiLz4gIDxwYXRoIGQ9Ik05NiA1MiBMMTA2IDcwIEwxMjQgNzAgTDExMCA4MiBMMTEzIDEwMCBMOTYgOTAgTDc5IDEwMCBMODIgODIgTDY4IDcwIEw4NiA3MCBaIiBmaWxsPSIjZmZmZmZmIi8+ICA8dGV4dCB4PSI5NiIgeT0iMTI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWU0MGFmIj5BQzQ8L3RleHQ+PC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzg0IiBoZWlnaHQ9IjM4NCIgdmlld0JveD0iMCAwIDM4NCAzODQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSIxOTIiIGN5PSIxOTIiIHI9IjE5MiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iMTkyIiBjeT0iMTkyIiByPSIxNDgiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik0xOTIgNjAgTDE0MiA3NCBMMTQyIDE1OCBDMTQYIDI0NE9QAuiMTkyIDI3OCBTMjQyIDIwNCAyNDIgMTU4IEwyNDIgNzQgTDE5MiA2MCBaIiBmaWxsPSIjMWU0MGFmIiBzdHJva2U9IiMwZjE3MjciIHN0cm9rZS13aWR0aD0iNiIvPiAgPHBhdGggZD0iTTE5MiAxMDQgTDIxMiAxNDAgTDI0OCAxNDAgTDIyMCAxNjQgTDIzMCAyMDAgTDE5MiAxODAGTDE1NCAyMDAgTDE2NCAxNjQgTDEzNiAxNDAgTDE3MiAxNDAgWiIgZmlsbD0iI2ZmZmZmZiIvPiAgPHRleHQgeD0iMTkyIiB5PSIyNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD48L3N2Zz4=",
+      "sizes": "384x384",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyMDAiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik0yNTYgODAgTDIwMCAxMDAgTDIwMCAyMjAgQzIwMCAyODAgMjU2IDM4MCAyNTYgMzgwIFMzMTIgMjgwIDMxMiAyMjAgTDMxMiAxMDAgTDI1NiA4MCBaIiBmaWxsPSIjMWU0MGFmIiBzdHJva2U9IiMwZjE3MjciIHN0cm9rZS13aWR0aD0iOCIvPiAgPHBhdGggZD0iTTI1NiAxNDAgTDI2OCAxNzYgTDMwNCAxNzYgTDI3NSAxOTkgTDI4NyAyMzUgTDI1NiAyMTIgTDIyNSAyMzUgTDIzNyAxOTkgTDIwOCAxNzYgTDI0NCAxNzYgWiIgZmlsbD0iI2ZmZmZmZiIvPiAgPHRleHQgeD0iMjU2IiB5PSIzMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTQwYWYiPkFDNDwvdGV4dD4gIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjE3MjciIHN0cm9rZS13aWR0aD0iMjIiIG9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gerenciar Policiais",
+      "short_name": "Policiais",
+      "description": "Acessar gestão de policiais",
+      "url": "./index.html?tab=policiais",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI5NiIgZmlsbD0iIzFlNDBhZiIvPiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzQiIGZpbGw9IiNmZmZmZmYiLz4gIDxwYXRoIGQ9Ik05NiAzMCBMNzEgMzcgTDcxIDc5IEM3MSAxMDIgOTYgMTM5IDk2IDEzOSBTMTIxIDEwMiAxMjEgNzkgTDEyMSAzNyBMOTYgMzAgWiIgZmlsbD0iIzFlNDBhZiIgc3Ryb2tlPSIjMGYxNzI3IiBzdHJva2Utd2lkdGg9IjMiLz4gIDxwYXRoIGQ9Ik05NiA1MiBMMTA2IDcwIEwxMjQgNzAgTDExMCA4MiBMMTEzIDEwMCBMOTYgOTAgTDc5IDEwMCBMODIgODIgTDY4IDcwIEw4NiA3MCBaIiBmaWxsPSIjZmZmZmZmIi8+ICA8dGV4dCB4PSI5NiIgeT0iMTI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWU0MGFmIj5BQzQ8L3RleHQ+PC9zdmc+",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Sorteio de Senhas",
+      "short_name": "Sorteio",
+      "description": "Realizar sorteio de senhas",
+      "url": "./index.html?tab=sorteio",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI5NiIgZmlsbD0iIzA1OTY2OSIvPiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzQiIGZpbGw9IiNmZmZmZmYiLz4gIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUyIiByeD0iOCIgZmlsbD0iIzA1OTY2OSIvPiAgPHRleHQgeD0iOTYiIHk9IjEwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiPj88L3RleHQ+PC9zdmc+",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Calendário AC4",
+      "short_name": "Calendário",
+      "description": "Visualizar calendário",
+      "url": "./index.html?tab=calendario",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI5NiIgZmlsbD0iI2RjMjYyNiIvPiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzQiIGZpbGw9IiNmZmZmZmYiLz4gIDxyZWN0IHg9IjYwIiB5PSI2MCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iOCIgZmlsbD0iI2RjMjYyNiIvPiAgPGxpbmUgeDE9IjcwIiB5MT0iODAiIHgyPSIxMjIiIHkyPSI4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+ICA8bGluZSB4MT0iNzAiIHkxPSI5NSIgeDI9IjEyMiIgeTI9Ijk1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz4gIDxsaW5lIHgxPSI3MCIgeTE9IjExMCIgeDI9IjEyMiIgeTI9IjExMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4MCIgaGVpZ2h0PSI3MjAiIHZpZXdCb3g9IjAgMCAxMjgwIDcyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gIDxyZWN0IHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjcyMCIgZmlsbD0iIzE2MTkyMyIvPiAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTI2MCIgaGVpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHJ4PSIxMCIvPiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyODAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMWU0MGFmIi8+ICA8dGV4dCB4PSI2NDAiIHk9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSI+QUM0IE1hbmFnZXI8L3RleHQ+ICA8cmVjdCB4PSI1MCIgeT0iMTUwIiB3aWR0aD0iMTE4MCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNmOWZhZmIiIHJ4PSI4Ii8+PC9zdmc+",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "AC4 Manager - Tela Principal"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYwIiBoZWlnaHQ9IjY0MCIgdmlld0JveD0iMCAwIDM2MCA2NDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+ICA8cmVjdCB3aWR0aD0iMzYwIiBoZWlnaHQ9IjY0MCIgZmlsbD0iIzE2MTkyMyIvPiAgPHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI2MzAiIGZpbGw9IiNmZmZmZmYiIHJ4PSIxNSIvPiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI4MCIgZmlsbD0iIzFlNDBhZiIvPiAgPHRleHQgeD0iMTgwIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiPkFDNCBNYW5hZ2VyPC90ZXh0PiAgPHJlY3QgeD0iMjAiIHk9IjEwMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNmOWZhZmIiIHJ4PSI4Ii8+PC9zdmc+",
+      "sizes": "360x640",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "AC4 Manager - Mobile"
+    }
+  ]
+}
